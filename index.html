@@ -1,0 +1,35 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>POCKET</title>
+<meta name=theme-color content="#061221"><link rel=manifest href="manifest.webmanifest"><link rel=icon href="icon.svg"><link rel=apple-touch-icon href="192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#040e1b;color:#f8f6ef;font:16px system-ui;--gold:#efd18b;--line:#30435b;--muted:#b2c2d5}
+main{max-width:570px;margin:0 auto;padding:calc(36px + env(safe-area-inset-top)) 0 0}
+article{background:linear-gradient(145deg,#142d48,#0a1c32 52%,#071629);min-height:calc(100dvh - 36px);border-radius:21px 21px 0 0;border:1px solid #907c51;border-bottom:0;padding:0 5% 70px;box-shadow:0 10px 40px #0006}
+header,.row,nav,.bar{display:flex;align-items:center;gap:6px}header{justify-content:space-between;margin:20px 0 23px}small{display:block;font:small-caps 16px Georgia;letter-spacing:1.4px;color:var(--gold)}h1{font:32px Georgia;letter-spacing:4px;margin:5px 0 0}
+#rings{display:flex;justify-content:space-between;margin:0 1%;height:28px}
+i{position:relative;width:16px;height:16px;top:12px;background:#020a12;border-radius:100%;box-shadow:0 1px 2px #fff6,inset 0 2px 3px black}
+i:before{content:'';position:absolute;bottom:5px;left:3px;width:10px;height:40px;background:linear-gradient(90deg,#71471b,#e1ad57 20%,#fff1bd 43%,#ca9443 80%,#815423);border-radius:65% 40% 50% 45%;box-shadow:3px 4px 4px #0009;transform:skew(-6deg)}
+button,input,textarea{font:inherit;color:inherit;background:none;border:none;min-width:0}button{cursor:pointer;min-height:44px;border-radius:10px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:7px;color:var(--gold)}
+button:disabled{color:#94a4b8;cursor:default}button:active,.on{background:#ffffff14}svg{width:20px;height:20px;flex:none}
+nav{border:1px solid #41536a;border-radius:13px;padding:4px;background:#05132380}nav button{flex:1;color:var(--muted);font-weight:600}
+.gold{background:linear-gradient(115deg,#f9e6b4,#dfb561);color:#0b1929;font-weight:650;box-shadow:0 2px 5px #0003}
+.bar{margin:23px 0 14px;justify-content:space-between}.bar span{color:var(--muted);text-transform:uppercase;font:12px monospace;letter-spacing:2px}
+section{border:1px solid #43536a;background:#122741;border-radius:15px;margin-bottom:12px;box-shadow:0 5px 12px #0002}
+.row{gap:0;padding:6px 3px}.task,form{border-top:1px solid var(--line)}.grip{touch-action:none;cursor:grab;width:35px;user-select:none}
+.grow{flex:1;display:block;text-align:left;padding:8px 3px;overflow-wrap:anywhere;color:inherit}
+.title,#title{font:23px Georgia;color:#fff8e9}.preview{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font:14px system-ui;margin-top:5px}
+.empty{text-align:center;padding:47px 0;color:var(--muted)}.empty img{width:102px;border-radius:24px;border:1px solid #b495584d;box-shadow:0 10px 25px #0003}
+h2{font:25px Georgia;color:#fff6de;margin:20px 0 9px}.empty p{margin:0 auto 24px;font-size:15px}
+.empty button{padding:0 23px;height:49px}
+.tools{display:flex;flex-wrap:wrap;justify-content:flex-end;background:#08182b;border-radius:10px}.tools button{font-size:14px}
+input{flex:1;padding:12px}input::placeholder,#body:empty:before{color:#9fadc0}
+.done .grow{text-decoration:line-through;color:#9caabd}
+.drag{position:relative;z-index:3;background:#203b59;box-shadow:0 4px 15px #0009;opacity:.92}
+#title{width:100%;font-size:28px;padding:10px 0}
+#body{line-height:32px;min-height:43dvh;background:repeating-linear-gradient(transparent 0 31px,#31445a 31px 32px);outline:none;overflow-wrap:anywhere;padding-bottom:32px}
+#body:empty:before{content:'Start writing…'}#body *{margin:0}
+#format{position:sticky;top:0;background:#10263e;border-block:1px solid #43536a;margin:8px 0 10px;z-index:2}
+#format button{min-width:43px}figure{margin:15px 0}figure img{width:100%;border-radius:10px}
+#err{color:#ffbcab}button:focus-visible{outline:2px solid white}
+</style>
+<main><article><div id=rings></div><header><div><small>New World Capital</small><h1>POCKET</h1></div><button id=undo></button></header><div id=err role=alert></div><div id=view></div></article></main>
+<script src="app.js"></script></html>
