@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob:"><title>Memes folder check</title>
+<style>body{background:#091b31;color:white;font:18px/1.5 system-ui;margin:10vh auto;padding:20px;max-width:420px}h1{font:32px Georgia;color:#efd18b}button{background:#efd18b;color:#091b31;font:bold 18px system-ui;border:none;border-radius:12px;padding:16px;width:100%}img{max-width:100%;max-height:44vh;border-radius:12px}</style>
+<h1>Memes folder check</h1><p>Choose Pictures → Memes. This test shows one photo on your phone. Nothing is uploaded, changed or saved.</p>
+<button id="pick">Choose Memes folder</button><p id="msg" role="status">Open this page in Chrome.</p><img hidden alt="First readable image">
+<script>
+const pick=document.querySelector('button'),msg=document.querySelector('#msg'),img=document.querySelector('img')
+msg.textContent=window.showDirectoryPicker?'Ready to test.':'Folder access unavailable here. Try opening the link in Chrome.'
+pick.onclick=async()=>{
+ if(!window.showDirectoryPicker)return
+ img.hidden=true
+ try{
+ const folder=await window.showDirectoryPicker({mode:'read'})
+ if(folder.name.toLowerCase()!=='memes'){msg.textContent='Please choose the Memes folder.';return}
+ msg.textContent='Looking for a picture…'
+ for await(const entry of folder.values()){
+ if(entry.kind!=='file'||entry.name.startsWith('.'))continue
+ const file=await entry.getFile()
+ if(!file.type.startsWith('image/')&&!/\.(png|jpe?g|gif|webp|avif|heic)$/i.test(entry.name))continue
+ const url=URL.createObjectURL(file)
+ img.src=url
+ try{await img.decode()}catch{continue}finally{URL.revokeObjectURL(url)}
+ img.hidden=false;msg.textContent='Success! Chrome can read a picture in Memes.';return
+ }
+ msg.textContent='Folder opened, but no displayable picture was found.'
+ }catch(e){msg.textContent='Could not open the folder ('+e.name+'). Try again.'}
+}
+</script></html>
